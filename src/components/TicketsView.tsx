@@ -173,7 +173,8 @@ export function TicketsView({ user, refreshSignal, onRequireAuth, onBrowseEvents
           src={TICKETS_ATMOSPHERE}
           alt="Evening festival courtyard illuminated with warm crimson and golden lanterns"
           scrimClassName="bg-gradient-to-b from-black/58 via-black/66 to-black/88"
-          className="px-4 py-12 sm:px-8 sm:py-16"
+          hideBgOnMobile
+          className="px-4 py-12 max-md:px-0 max-md:py-4 sm:px-8 sm:py-16"
         >
           <div className="text-center max-w-md mx-auto text-white mb-10">
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Mobile Ticket</h1>
@@ -208,62 +209,62 @@ export function TicketsView({ user, refreshSignal, onRequireAuth, onBrowseEvents
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="relative z-10 w-full max-w-[340px] overflow-hidden rounded-[2rem] bg-white shadow-[0_32px_70px_rgba(0,0,0,0.55)]"
+              className="relative z-10 w-full max-w-[340px] flex flex-col drop-shadow-[0_28px_55px_rgba(0,0,0,0.52)]"
             >
-              {/* Poster Header */}
-              <div className="relative h-52 w-full overflow-hidden bg-[#111111]">
-                <img
-                  src={TICKETS_ATMOSPHERE}
-                  alt="Evening cultural gala courtyard"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/10"
-                />
-                <div className="absolute left-5 top-4 flex h-10 w-10 items-center justify-center rounded-2xl bg-white/20 text-white backdrop-blur-xl">
-                  <Ticket className="h-5 w-5" />
+              <div className="overflow-hidden rounded-t-[2rem] bg-white">
+                {/* Poster Header */}
+                <div className="relative h-52 w-full overflow-hidden bg-[#111111]">
+                  <img
+                    src={TICKETS_ATMOSPHERE}
+                    alt="Evening cultural gala courtyard"
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/10"
+                  />
+                  <div className="absolute left-5 top-4 flex h-10 w-10 items-center justify-center rounded-2xl bg-white/20 text-white backdrop-blur-xl">
+                    <Ticket className="h-5 w-5" />
+                  </div>
+                  <div className="absolute inset-x-5 bottom-4 text-white">
+                    <p className="font-script text-xl font-bold leading-none text-white/90">
+                      Passlingo
+                    </p>
+                    <h2 className="mt-1 font-display text-2xl font-bold tracking-tight">
+                      Your passes
+                    </h2>
+                  </div>
                 </div>
-                <div className="absolute inset-x-5 bottom-4 text-white">
-                  <p className="font-script text-xl font-bold leading-none text-white/90">
-                    Passlingo
-                  </p>
-                  <h2 className="mt-1 font-display text-2xl font-bold tracking-tight">
-                    Your passes
-                  </h2>
+
+                {/* Ticket Metadata Preview */}
+                <div className="grid grid-cols-2 gap-x-5 gap-y-3.5 px-6 pt-5 pb-4 text-sm">
+                  <div>
+                    <p className="text-[11px] font-medium text-neutral-400">Pass format</p>
+                    <p className="mt-0.5 font-semibold text-[#111111]">Signed QR</p>
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-medium text-neutral-400">Verification</p>
+                    <p className="mt-0.5 font-semibold text-[#111111]">HMAC-SHA256</p>
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-medium text-neutral-400">Refunds</p>
+                    <p className="mt-0.5 font-semibold text-[#111111]">Time-tiered</p>
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-medium text-neutral-400">Waitlist</p>
+                    <p className="mt-0.5 font-semibold text-[#111111]">FIFO auto-offer</p>
+                  </div>
                 </div>
               </div>
 
-              {/* Ticket Metadata Preview */}
-              <div className="grid grid-cols-2 gap-x-5 gap-y-3.5 px-6 py-5 text-sm">
-                <div>
-                  <p className="text-[11px] font-medium text-neutral-400">Pass format</p>
-                  <p className="mt-0.5 font-semibold text-[#111111]">Signed QR</p>
-                </div>
-                <div>
-                  <p className="text-[11px] font-medium text-neutral-400">Verification</p>
-                  <p className="mt-0.5 font-semibold text-[#111111]">HMAC-SHA256</p>
-                </div>
-                <div>
-                  <p className="text-[11px] font-medium text-neutral-400">Refunds</p>
-                  <p className="mt-0.5 font-semibold text-[#111111]">Time-tiered</p>
-                </div>
-                <div>
-                  <p className="text-[11px] font-medium text-neutral-400">Waitlist</p>
-                  <p className="mt-0.5 font-semibold text-[#111111]">FIFO auto-offer</p>
-                </div>
-              </div>
-
-              {/* Perforated Tear Line with Side Notches */}
-              <div className="relative flex items-center px-6">
-                <div aria-hidden="true" className="absolute -left-3.5 h-7 w-7 rounded-full bg-[#1C1715]" />
+              {/* True Transparent Perforated Tear Line */}
+              <div className="ticket-perforation flex h-7 items-center px-6 -my-[1px]">
                 <div className="w-full border-t border-dashed border-neutral-300" />
-                <div aria-hidden="true" className="absolute -right-3.5 h-7 w-7 rounded-full bg-[#1C1715]" />
               </div>
 
               {/* Bottom Stub: Barcode + Sign in Action */}
-              <div className="px-6 pt-5 pb-6 space-y-4">
+              <div className="rounded-b-[2rem] bg-white px-6 pt-4 pb-6 space-y-4">
                 <DecorativeBarcode />
                 <button
                   type="button"
@@ -289,7 +290,8 @@ export function TicketsView({ user, refreshSignal, onRequireAuth, onBrowseEvents
         alt="Twilight cultural courtyard backdrop"
         scrimClassName="bg-gradient-to-b from-black/65 via-black/72 to-black/88"
         parallaxOffset={28}
-        className="p-5 sm:p-8"
+        hideBgOnMobile
+        className="p-5 max-md:px-0 max-md:py-4 sm:p-8"
       >
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div className="text-white">
@@ -328,53 +330,53 @@ export function TicketsView({ user, refreshSignal, onRequireAuth, onBrowseEvents
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-              className="relative w-full max-w-[360px] overflow-hidden rounded-[2rem] bg-white shadow-[0_28px_65px_rgba(0,0,0,0.5)]"
+              className="relative w-full max-w-[360px] flex flex-col drop-shadow-[0_26px_55px_rgba(0,0,0,0.48)]"
             >
-              <div className="relative h-44 w-full overflow-hidden bg-[#111111]">
-                <img
-                  src={GHOST_IMG_RIGHT}
-                  alt="Upcoming Passlingo summit"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover"
-                />
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/15"
-                />
-                <div className="absolute inset-x-5 bottom-4 text-white">
-                  <p className="text-xs text-white/75">Empty ticket wallet</p>
-                  <h2 className="mt-0.5 font-display text-2xl font-bold tracking-tight">
-                    No passes yet
-                  </h2>
+              <div className="overflow-hidden rounded-t-[2rem] bg-white">
+                <div className="relative h-44 w-full overflow-hidden bg-[#111111]">
+                  <img
+                    src={GHOST_IMG_RIGHT}
+                    alt="Upcoming Passlingo summit"
+                    referrerPolicy="no-referrer"
+                    className="h-full w-full object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/15"
+                  />
+                  <div className="absolute inset-x-5 bottom-4 text-white">
+                    <p className="text-xs text-white/75">Empty ticket wallet</p>
+                    <h2 className="mt-0.5 font-display text-2xl font-bold tracking-tight">
+                      No passes yet
+                    </h2>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-x-5 gap-y-3.5 px-6 pt-5 pb-4 text-sm">
+                  <div>
+                    <p className="text-[11px] font-medium text-neutral-400">Holder</p>
+                    <p className="mt-0.5 font-semibold text-[#111111] truncate">{user.name}</p>
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-medium text-neutral-400">Status</p>
+                    <p className="mt-0.5 font-semibold text-[#111111]">Ready to book</p>
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-medium text-neutral-400">Seats</p>
+                    <p className="mt-0.5 font-semibold text-[#111111]">0 reserved</p>
+                  </div>
+                  <div>
+                    <p className="text-[11px] font-medium text-neutral-400">QR pass</p>
+                    <p className="mt-0.5 font-semibold text-[#111111]">Issued on pay</p>
+                  </div>
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-x-5 gap-y-3.5 px-6 py-5 text-sm">
-                <div>
-                  <p className="text-[11px] font-medium text-neutral-400">Holder</p>
-                  <p className="mt-0.5 font-semibold text-[#111111] truncate">{user.name}</p>
-                </div>
-                <div>
-                  <p className="text-[11px] font-medium text-neutral-400">Status</p>
-                  <p className="mt-0.5 font-semibold text-[#111111]">Ready to book</p>
-                </div>
-                <div>
-                  <p className="text-[11px] font-medium text-neutral-400">Seats</p>
-                  <p className="mt-0.5 font-semibold text-[#111111]">0 reserved</p>
-                </div>
-                <div>
-                  <p className="text-[11px] font-medium text-neutral-400">QR pass</p>
-                  <p className="mt-0.5 font-semibold text-[#111111]">Issued on pay</p>
-                </div>
-              </div>
-
-              <div className="relative flex items-center px-6">
-                <div aria-hidden="true" className="absolute -left-3.5 h-7 w-7 rounded-full bg-[#1C1715]" />
+              <div className="ticket-perforation flex h-7 items-center px-6 -my-[1px]">
                 <div className="w-full border-t border-dashed border-neutral-300" />
-                <div aria-hidden="true" className="absolute -right-3.5 h-7 w-7 rounded-full bg-[#1C1715]" />
               </div>
 
-              <div className="px-6 pt-5 pb-6 space-y-4">
+              <div className="rounded-b-[2rem] bg-white px-6 pt-4 pb-6 space-y-4">
                 <DecorativeBarcode />
                 <button
                   type="button"
@@ -414,75 +416,69 @@ export function TicketsView({ user, refreshSignal, onRequireAuth, onBrowseEvents
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.35, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
                   whileHover={{ y: -4 }}
-                  className="relative overflow-hidden rounded-[2rem] bg-white shadow-[0_24px_60px_rgba(0,0,0,0.45)]"
+                  className="relative flex flex-col drop-shadow-[0_24px_50px_rgba(0,0,0,0.44)]"
                 >
-                  {/* Top Poster Zone */}
-                  <div className="relative h-48 w-full overflow-hidden bg-[#111111]">
-                    <TicketPoster src={b.eventImageUrl} title={b.eventTitle} />
-                    <div
-                      aria-hidden="true"
-                      className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/15"
-                    />
-                    <span
-                      className={`absolute right-4 top-4 rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide shadow-md ${statusClass}`}
-                    >
-                      {b.status.replace('_', ' ')}
-                    </span>
-                    <div className="absolute inset-x-5 bottom-4 text-white">
-                      <p className="text-xs text-white/75">{b.eventCity}</p>
-                      <h2 className="mt-0.5 font-display text-xl font-bold leading-tight">
-                        {b.eventTitle}
-                      </h2>
+                  <div className="overflow-hidden rounded-t-[2rem] bg-white">
+                    {/* Top Poster Zone */}
+                    <div className="relative h-48 w-full overflow-hidden bg-[#111111]">
+                      <TicketPoster src={b.eventImageUrl} title={b.eventTitle} />
+                      <div
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-black/15"
+                      />
+                      <span
+                        className={`absolute right-4 top-4 rounded-full px-3 py-1 text-[11px] font-semibold tracking-wide shadow-md ${statusClass}`}
+                      >
+                        {b.status.replace('_', ' ')}
+                      </span>
+                      <div className="absolute inset-x-5 bottom-4 text-white">
+                        <p className="text-xs text-white/75">{b.eventCity}</p>
+                        <h2 className="mt-0.5 font-display text-xl font-bold leading-tight">
+                          {b.eventTitle}
+                        </h2>
+                      </div>
+                    </div>
+
+                    {/* Ticket Metadata Grid */}
+                    <div className="grid grid-cols-2 gap-x-6 gap-y-3.5 px-6 pt-5 pb-4 text-sm">
+                      <div>
+                        <p className="text-[11px] font-medium text-neutral-400">Date</p>
+                        <p className="mt-0.5 font-semibold text-[#111111] tabular-nums">{dateStr}</p>
+                      </div>
+                      <div>
+                        <p className="text-[11px] font-medium text-neutral-400">Time</p>
+                        <p className="mt-0.5 font-semibold text-[#111111] tabular-nums">{timeStr}</p>
+                      </div>
+                      <div>
+                        <p className="text-[11px] font-medium text-neutral-400">Venue</p>
+                        <p className="mt-0.5 font-semibold text-[#111111] truncate">{b.eventVenue}</p>
+                      </div>
+                      <div>
+                        <p className="text-[11px] font-medium text-neutral-400">Seats</p>
+                        <p className="mt-0.5 font-semibold text-[#111111] truncate">
+                          {b.quantity}× {b.tierName}
+                        </p>
+                      </div>
+                      <div>
+                        <p className="text-[11px] font-medium text-neutral-400">Holder</p>
+                        <p className="mt-0.5 font-semibold text-[#111111] truncate">{b.attendeeName}</p>
+                      </div>
+                      <div>
+                        <p className="text-[11px] font-medium text-neutral-400">Reference</p>
+                        <p className="mt-0.5 font-mono text-sm font-semibold text-[#D93829] tabular-nums">
+                          {b.reference}
+                        </p>
+                      </div>
                     </div>
                   </div>
 
-                  {/* Ticket Metadata Grid */}
-                  <div className="grid grid-cols-2 gap-x-6 gap-y-3.5 px-6 pt-5 pb-5 text-sm">
-                    <div>
-                      <p className="text-[11px] font-medium text-neutral-400">Date</p>
-                      <p className="mt-0.5 font-semibold text-[#111111] tabular-nums">{dateStr}</p>
-                    </div>
-                    <div>
-                      <p className="text-[11px] font-medium text-neutral-400">Time</p>
-                      <p className="mt-0.5 font-semibold text-[#111111] tabular-nums">{timeStr}</p>
-                    </div>
-                    <div>
-                      <p className="text-[11px] font-medium text-neutral-400">Venue</p>
-                      <p className="mt-0.5 font-semibold text-[#111111] truncate">{b.eventVenue}</p>
-                    </div>
-                    <div>
-                      <p className="text-[11px] font-medium text-neutral-400">Seats</p>
-                      <p className="mt-0.5 font-semibold text-[#111111] truncate">
-                        {b.quantity}× {b.tierName}
-                      </p>
-                    </div>
-                    <div>
-                      <p className="text-[11px] font-medium text-neutral-400">Holder</p>
-                      <p className="mt-0.5 font-semibold text-[#111111] truncate">{b.attendeeName}</p>
-                    </div>
-                    <div>
-                      <p className="text-[11px] font-medium text-neutral-400">Reference</p>
-                      <p className="mt-0.5 font-mono text-sm font-semibold text-[#D93829] tabular-nums">
-                        {b.reference}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Perforated Tear Line with Semicircular Side Notches */}
-                  <div className="relative flex items-center px-6">
-                    <div
-                      aria-hidden="true"
-                      className="absolute -left-3 h-6 w-6 rounded-full bg-[#1F1A18]"
-                    />
+                  {/* True Transparent Perforated Tear Line */}
+                  <div className="ticket-perforation flex h-7 items-center px-6 -my-[1px]">
                     <div className="w-full border-t border-dashed border-neutral-300" />
-                    <div
-                      aria-hidden="true"
-                      className="absolute -right-3 h-6 w-6 rounded-full bg-[#1F1A18]"
-                    />
                   </div>
 
                   {/* Ticket Stub: QR Code + Controls */}
-                  <div className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+                  <div className="flex flex-col gap-4 rounded-b-[2rem] bg-white px-6 pt-4 pb-6 sm:flex-row sm:items-center sm:justify-between">
                     <div className="space-y-2 min-w-0">
                       <p className="text-xs text-neutral-500 tabular-nums">
                         Total: <span className="font-semibold text-[#111111]">{formatCurrency(b.totalCents, b.currency)}</span>

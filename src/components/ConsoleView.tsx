@@ -234,7 +234,8 @@ export function ConsoleView({ user, onRequireAuth }: ConsoleViewProps) {
           alt="Moody architectural gallery hall illuminated with warm vermilion lighting"
           scrimClassName="bg-gradient-to-b from-black/55 via-black/45 to-black/75"
           parallaxOffset={32}
-          className="px-5 py-10 sm:px-10 sm:py-12"
+          hideBgOnMobile
+          className="px-5 py-10 max-md:px-0 max-md:py-4 sm:px-10 sm:py-12"
         >
           <div className="text-center max-w-2xl mx-auto">
             <h1 className="text-3xl font-bold tracking-tight text-white sm:text-5xl">
@@ -347,7 +348,8 @@ export function ConsoleView({ user, onRequireAuth }: ConsoleViewProps) {
           src={DOOR_STAFF_IMG}
           alt="Gala entrance check-in foyer"
           scrimClassName="bg-gradient-to-b from-black/65 via-black/65 to-black/85"
-          className="px-4 py-12 sm:px-8"
+          hideBgOnMobile
+          className="px-4 py-12 max-md:px-0 max-md:py-4 sm:px-8"
         >
           <div className="mx-auto max-w-xl">
             <h1 className="text-3xl font-bold tracking-tight text-white">Door check-in</h1>
@@ -355,19 +357,17 @@ export function ConsoleView({ user, onRequireAuth }: ConsoleViewProps) {
               Paste any signed QR token copied from Tickets to verify authenticity and prevent repeat entry.
             </p>
 
-            <div className="mt-7 overflow-hidden rounded-[2rem] bg-white/95 shadow-[0_24px_60px_rgba(0,0,0,0.4)] backdrop-blur-xl">
-              <div className="bg-[#111111] px-6 py-5 text-white">
+            <div className="mt-7 flex flex-col drop-shadow-[0_24px_55px_rgba(0,0,0,0.42)]">
+              <div className="rounded-t-[2rem] bg-[#111111] px-6 py-5 text-white">
                 <p className="text-xs text-white/60">Assigned verifier</p>
                 <h2 className="mt-0.5 font-display text-lg font-bold">{user.name}</h2>
               </div>
 
-              <div className="relative flex items-center px-6">
-                <div aria-hidden="true" className="absolute -left-3 h-6 w-6 rounded-full bg-[#1C1A19]" />
+              <div className="ticket-perforation flex h-7 items-center px-6 -my-[1px]">
                 <div className="w-full border-t border-dashed border-neutral-300" />
-                <div aria-hidden="true" className="absolute -right-3 h-6 w-6 rounded-full bg-[#1C1A19]" />
               </div>
 
-              <form onSubmit={handleScan} className="p-6 space-y-4">
+              <form onSubmit={handleScan} className="rounded-b-[2rem] bg-white p-6 pt-4 space-y-4">
                 <div>
                   <label htmlFor="qr-token-input" className="block text-xs font-semibold text-neutral-700">
                     Signed QR ticket payload
@@ -431,9 +431,10 @@ export function ConsoleView({ user, onRequireAuth }: ConsoleViewProps) {
         alt="Organizer summit production stage"
         scrimClassName="bg-gradient-to-r from-black/88 via-black/62 to-black/35"
         parallaxOffset={24}
-        className="min-h-[168px]"
+        hideBgOnMobile
+        className="min-h-[168px] max-md:min-h-0"
       >
-        <div className="flex h-full flex-col justify-end gap-4 p-6 sm:flex-row sm:items-end sm:justify-between sm:p-8">
+        <div className="flex h-full flex-col justify-end gap-4 p-6 max-md:px-1 max-md:py-3 sm:flex-row sm:items-end sm:justify-between sm:p-8">
           <div className="text-white">
             <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Organizer</h1>
             <p className="mt-1 text-sm text-white/75">

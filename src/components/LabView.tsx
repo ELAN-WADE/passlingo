@@ -104,9 +104,10 @@ export function LabView() {
         alt="Modern obsidian acoustic and systems engineering studio with fluted glass"
         scrimClassName="bg-gradient-to-r from-black/88 via-black/62 to-black/30"
         parallaxOffset={24}
-        className="min-h-[190px]"
+        hideBgOnMobile
+        className="min-h-[190px] max-md:min-h-0"
       >
-        <div className="flex h-full flex-col justify-end p-6 sm:p-8 text-white max-w-2xl">
+        <div className="flex h-full flex-col justify-end p-6 max-md:px-1 max-md:py-3 sm:p-8 text-white max-w-2xl">
           <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
             Engineering lab
           </h1>

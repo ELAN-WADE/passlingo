@@ -31,7 +31,9 @@ export default function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen flex flex-col bg-[#F4F3F2] text-[#111111] relative overflow-x-clip">
+      <div
+        className={`min-h-screen flex flex-col bg-[#F4F3F2] text-[#111111] relative overflow-x-clip transition-colors duration-500 mobile-aurora-${activeTab}`}
+      >
         <TopBar
           activeTab={activeTab}
           onSelectTab={setActiveTab}

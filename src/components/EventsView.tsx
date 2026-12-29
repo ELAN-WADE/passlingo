@@ -222,10 +222,10 @@ export function EventsView({ user, onRequireAuth, onBookingCreated }: EventsView
       {/* Header & Search */}
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
         <div>
-          <h1 className="text-3xl font-bold tracking-tight text-[#111111] sm:text-4xl">
+          <h1 className="text-3xl font-bold tracking-tight text-[#111111] max-md:text-white sm:text-4xl">
             Events
           </h1>
-          <p className="mt-1.5 text-sm text-neutral-500">
+          <p className="mt-1.5 text-sm text-neutral-500 max-md:text-white/75">
             Browse upcoming global summits, design salons, and cultural nights with live interpretation.
           </p>
         </div>
@@ -259,15 +259,15 @@ export function EventsView({ user, onRequireAuth, onBookingCreated }: EventsView
               id="event-sort"
               value={sortKey}
               onChange={(e) => setSortKey(e.target.value)}
-              className="w-full sm:w-auto appearance-none rounded-full border border-white/80 bg-white/80 pl-4 pr-9 py-2.5 text-xs font-semibold text-[#111111] backdrop-blur-xl shadow-[0_6px_20px_rgba(17,17,17,0.05)] focus:border-[#D93829] focus:bg-white focus:outline-none"
+              className="w-full sm:w-auto appearance-none rounded-full border border-white/80 bg-white/80 pl-4 pr-9 py-2.5 text-xs font-semibold text-[#111111] backdrop-blur-xl shadow-[0_6px_20px_rgba(17,17,17,0.05)] max-md:border-white/25 max-md:bg-white/14 max-md:text-white focus:border-[#D93829] focus:bg-white max-md:focus:bg-[#1a1330] focus:outline-none"
             >
-              <option value="date_asc">Soonest first</option>
-              <option value="price_asc">Price: low to high</option>
-              <option value="price_desc">Price: high to low</option>
-              <option value="seats_desc">Most seats left</option>
-              <option value="title_asc">Title: A–Z</option>
+              <option value="date_asc" className="text-[#111111]">Soonest first</option>
+              <option value="price_asc" className="text-[#111111]">Price: low to high</option>
+              <option value="price_desc" className="text-[#111111]">Price: high to low</option>
+              <option value="seats_desc" className="text-[#111111]">Most seats left</option>
+              <option value="title_asc" className="text-[#111111]">Title: A–Z</option>
             </select>
-            <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-neutral-500" />
+            <ChevronDown className="pointer-events-none absolute right-3.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-neutral-500 max-md:text-white/80" />
           </div>
         </div>
       </div>
@@ -286,8 +286,8 @@ export function EventsView({ user, onRequireAuth, onBookingCreated }: EventsView
               }}
               className={`rounded-full px-3 sm:px-4 py-1.5 sm:py-2 text-xs font-semibold transition-all whitespace-nowrap shrink-0 ${
                 active
-                  ? 'bg-[#111111] text-white shadow-[0_6px_16px_rgba(17,17,17,0.18)]'
-                  : 'border border-white/80 bg-white/75 text-neutral-600 backdrop-blur-md hover:bg-white hover:text-[#111111]'
+                  ? 'bg-[#111111] text-white shadow-[0_6px_16px_rgba(17,17,17,0.18)] max-md:bg-white max-md:text-[#111111] max-md:shadow-[0_8px_20px_rgba(0,0,0,0.28)]'
+                  : 'border border-white/80 bg-white/75 text-neutral-600 backdrop-blur-md hover:bg-white hover:text-[#111111] max-md:border-white/20 max-md:bg-white/14 max-md:text-white/85 max-md:hover:bg-white/24 max-md:hover:text-white'
               }`}
             >
               {cat}
