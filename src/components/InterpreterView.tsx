@@ -19,7 +19,7 @@ import {
   type AppTab,
   type SavedPhraseDTO,
 } from '../types';
-import { apiFetch } from '../utils/api';
+import { apiFetch, buildLiveTranslateWsUrl } from '../utils/api';
 import {
   downloadTranscriptPdf,
   downloadTranscriptTxt,
@@ -205,8 +205,7 @@ export function InterpreterView({ onNavigateTab }: InterpreterViewProps) {
     }
 
     streamRef.current = mediaStream;
-    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-    const ws = new WebSocket(`${protocol}//${window.location.host}/live-translate`);
+    const ws = new WebSocket(buildLiveTranslateWsUrl());
     wsRef.current = ws;
 
     const sourceCode = dir === 'A_TO_B' ? langARef.current : langBRef.current;

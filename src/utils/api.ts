@@ -1,3 +1,28 @@
+const RAW_API_BASE = (import.meta.env.VITE_API_BASE_URL as string | undefined)?.trim() ?? '';
+const RAW_WS_BASE = (import.meta.env.VITE_WS_BASE_URL as string | undefined)?.trim() ?? '';
+
+export function buildApiUrl(path: string): string {
+  if (!RAW_API_BASE || /^https?:\/\//i.test(path)) return path;
+  const base = RAW_API_BASE.replace(/\/+$/, '');
+  const normalizedPath = path.startsWith('/') ? path : `/${path}`;
+  return `${base}${normalizedPath}`;
+}
+
+export function buildLiveTranslateWsUrl(): string {
+  if (RAW_WS_BASE) {
+    const base = RAW_WS_BASE.replace(/\/+$/, '');
+    return base.endsWith('/live-translate') ? base : `${base}/live-translate`;
+  }
+  if (RAW_API_BASE) {
+    const wsBase = RAW_API_BASE.replace(/\/+$/, '')
+      .replace(/^https:\/\//i, 'wss://')
+      .replace(/^http:\/\//i, 'ws://');
+    return `${wsBase}/live-translate`;
+  }
+  const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+  return `${protocol}//${window.location.host}/live-translate`;
+}
+
 // Session bearer token held strictly in JS memory (never localStorage/sessionStorage).
 let authToken: string | null = null;
 
@@ -29,7 +54,7 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
   if (authToken) {
     headers.set('Authorization', `Bearer ${authToken}`);
   }
-  const response = await fetch(path, { ...options, headers });
+  const response = await fetch(buildApiUrl(path), { ...options, headers });
   const data = (await response.json().catch(() => ({}))) as Record<string, unknown>;
   if (!response.ok) {
     throw new ApiError(
