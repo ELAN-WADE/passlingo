@@ -33,11 +33,11 @@ export default function App() {
   return (
     <ErrorBoundary>
       <MotionConfig reducedMotion="user">
-        <div className="min-h-screen flex flex-col bg-[#F4F3F2] max-md:bg-transparent text-[#111111] relative overflow-x-clip">
+        <div className="isolate min-h-screen flex flex-col bg-[#F4F3F2] max-md:bg-transparent text-[#111111] relative overflow-x-clip">
           {/* Dedicated fixed mobile aurora layer (avoids iOS Safari background-attachment: fixed flicker) */}
           <div
             aria-hidden="true"
-            className={`hidden max-md:block pointer-events-none fixed inset-0 z-0 transition-all duration-500 mobile-aurora-${activeTab}`}
+            className={`hidden max-md:block pointer-events-none fixed inset-0 -z-10 transition-all duration-500 mobile-aurora-${activeTab}`}
           />
 
           <TopBar
@@ -48,7 +48,7 @@ export default function App() {
             onSignOut={handleSignOut}
           />
 
-          <main className="relative z-10 flex-1 pb-24 md:pb-0">
+          <main className="relative flex-1 pb-24 md:pb-0">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}

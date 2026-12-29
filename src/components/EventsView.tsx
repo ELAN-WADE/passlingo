@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, MapPin, Search, X } from 'lucide-react';
 import { formatCurrency, type AuthUser, type BookingDTO, type EventDTO, type TicketTierDTO } from '../types';
-import { apiFetch } from '../utils/api';
+import { getStaticEvents } from '../data/staticEvents';
+import { ApiError, apiFetch } from '../utils/api';
 
 interface EventsViewProps {
   user: AuthUser | null;
@@ -57,6 +58,7 @@ export function EventsView({ user, onRequireAuth, onBookingCreated }: EventsView
   const [focusedDateId, setFocusedDateId] = useState<string | null>(null);
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+  const [isStaticPreview, setIsStaticPreview] = useState(false);
 
   const [selectedEvent, setSelectedEvent] = useState<EventDTO | null>(null);
   const [selectedTier, setSelectedTier] = useState<TicketTierDTO | null>(null);
@@ -67,28 +69,40 @@ export function EventsView({ user, onRequireAuth, onBookingCreated }: EventsView
   const [busy, setBusy] = useState(false);
   const [countdownSec, setCountdownSec] = useState<number | null>(null);
 
-  const loadEvents = async () => {
-    setLoading(true);
+  const loadEvents = async (forceLive = false) => {
     setError(null);
+    if (isStaticPreview && !forceLive) {
+      setEvents(getStaticEvents({ query, category, sortKey }));
+      setLoading(false);
+      return;
+    }
+    setLoading(true);
     try {
       const params = new URLSearchParams({ q: query, category, sort: sortKey });
       const res = await apiFetch<{ events?: EventDTO[] }>(`/api/events?${params.toString()}`);
+      setIsStaticPreview(false);
       setEvents(Array.isArray(res.events) ? res.events : []);
     } catch (err) {
-      setEvents([]);
-      setError(err instanceof Error ? err.message : 'Unable to load events.');
+      if (err instanceof ApiError && err.code === 'API_UNAVAILABLE') {
+        setIsStaticPreview(true);
+        setEvents(getStaticEvents({ query, category, sortKey }));
+        setError(null);
+      } else {
+        setEvents([]);
+        setError(err instanceof Error ? err.message : 'Unable to load events.');
+      }
     } finally {
       setLoading(false);
     }
   };
 
   useEffect(() => {
-    const delay = query ? 180 : 0;
+    const delay = query && !isStaticPreview ? 180 : 0;
     const timer = setTimeout(() => {
       void loadEvents();
     }, delay);
     return () => clearTimeout(timer);
-  }, [query, category, sortKey]);
+  }, [query, category, sortKey, isStaticPreview]);
 
   useEffect(() => {
     if (!activeHold || activeHold.status !== 'PENDING_PAYMENT') {
@@ -114,6 +128,13 @@ export function EventsView({ user, onRequireAuth, onBookingCreated }: EventsView
   };
 
   const handleHoldSeat = async () => {
+    if (isStaticPreview) {
+      setModalFeedback({
+        kind: 'error',
+        text: 'Showing built-in events for preview. Connect the backend server to complete live seat holds and payments.',
+      });
+      return;
+    }
     if (!user) {
       onRequireAuth('Sign in or create an attendee account to reserve tickets.');
       return;
@@ -172,6 +193,13 @@ export function EventsView({ user, onRequireAuth, onBookingCreated }: EventsView
   };
 
   const handleJoinWaitlist = async () => {
+    if (isStaticPreview) {
+      setModalFeedback({
+        kind: 'error',
+        text: 'Showing built-in events for preview. Connect the backend server to join the live FIFO waitlist.',
+      });
+      return;
+    }
     if (!user) {
       onRequireAuth('Sign in to join the FIFO waitlist for this sold-out tier.');
       return;
@@ -311,7 +339,7 @@ export function EventsView({ user, onRequireAuth, onBookingCreated }: EventsView
           <span>{error}</span>
           <button
             type="button"
-            onClick={() => void loadEvents()}
+            onClick={() => void loadEvents(true)}
             className="self-start sm:self-auto rounded-full bg-[#D93829] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#BE2F22] whitespace-nowrap shrink-0"
           >
             Retry
