@@ -1,0 +1,6 @@
+{
+  "name": "Passlingo",
+  "description": "Live two-way travel interpreter with real-time translated audio and captions, paired with an event-driven global event ticketing and booking platform.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
