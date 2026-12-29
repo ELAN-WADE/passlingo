@@ -90,11 +90,11 @@ export function TicketsView({ user, refreshSignal, onRequireAuth, onBrowseEvents
     setLoading(true);
     try {
       const [bRes, wRes] = await Promise.all([
-        apiFetch<{ bookings: BookingDTO[] }>('/api/my/bookings'),
-        apiFetch<{ waitlist: WaitlistDTO[] }>('/api/my/waitlist'),
+        apiFetch<{ bookings?: BookingDTO[] }>('/api/my/bookings'),
+        apiFetch<{ waitlist?: WaitlistDTO[] }>('/api/my/waitlist'),
       ]);
-      setBookings(bRes.bookings);
-      setWaitlist(wRes.waitlist);
+      setBookings(Array.isArray(bRes.bookings) ? bRes.bookings : []);
+      setWaitlist(Array.isArray(wRes.waitlist) ? wRes.waitlist : []);
     } catch (err) {
       setFeedback({
         kind: 'error',

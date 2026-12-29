@@ -101,8 +101,8 @@ export function InterpreterView({ onNavigateTab }: InterpreterViewProps) {
   }, [mutedPlayback]);
 
   useEffect(() => {
-    apiFetch<{ phrases: SavedPhraseDTO[] }>('/api/phrases')
-      .then((res) => setSavedPhrases(res.phrases))
+    apiFetch<{ phrases?: SavedPhraseDTO[] }>('/api/phrases')
+      .then((res) => setSavedPhrases(Array.isArray(res.phrases) ? res.phrases : []))
       .catch(() => {
         // non-blocking initial load
       });

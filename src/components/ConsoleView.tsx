@@ -66,11 +66,11 @@ export function ConsoleView({ user, onRequireAuth }: ConsoleViewProps) {
   const loadOrganizerOverview = async () => {
     if (user?.role !== 'organizer') return;
     try {
-      const res = await apiFetch<{ events: EventDTO[]; bookings: OrgBookingRow[] }>(
+      const res = await apiFetch<{ events?: EventDTO[]; bookings?: OrgBookingRow[] }>(
         '/api/organizer/overview',
       );
-      setOrgEvents(res.events);
-      setOrgBookings(res.bookings);
+      setOrgEvents(Array.isArray(res.events) ? res.events : []);
+      setOrgBookings(Array.isArray(res.bookings) ? res.bookings : []);
     } catch (err) {
       setOrgMessage({ kind: 'error', text: err instanceof Error ? err.message : 'Load failed.' });
     }

@@ -72,9 +72,10 @@ export function EventsView({ user, onRequireAuth, onBookingCreated }: EventsView
     setError(null);
     try {
       const params = new URLSearchParams({ q: query, category, sort: sortKey });
-      const res = await apiFetch<{ events: EventDTO[] }>(`/api/events?${params.toString()}`);
-      setEvents(res.events);
+      const res = await apiFetch<{ events?: EventDTO[] }>(`/api/events?${params.toString()}`);
+      setEvents(Array.isArray(res.events) ? res.events : []);
     } catch (err) {
+      setEvents([]);
       setError(err instanceof Error ? err.message : 'Unable to load events.');
     } finally {
       setLoading(false);
@@ -82,15 +83,12 @@ export function EventsView({ user, onRequireAuth, onBookingCreated }: EventsView
   };
 
   useEffect(() => {
-    void loadEvents();
-  }, [category, sortKey]);
-
-  useEffect(() => {
+    const delay = query ? 180 : 0;
     const timer = setTimeout(() => {
       void loadEvents();
-    }, 180);
+    }, delay);
     return () => clearTimeout(timer);
-  }, [query]);
+  }, [query, category, sortKey]);
 
   useEffect(() => {
     if (!activeHold || activeHold.status !== 'PENDING_PAYMENT') {
@@ -306,8 +304,18 @@ export function EventsView({ user, onRequireAuth, onBookingCreated }: EventsView
       </div>
 
       {error && (
-        <div role="alert" className="mt-6 rounded-2xl border border-red-200 bg-red-50/90 p-4 text-sm text-red-700 backdrop-blur-md">
-          {error}
+        <div
+          role="alert"
+          className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between rounded-2xl border border-red-200/80 bg-red-50/95 p-4 text-sm text-red-800 backdrop-blur-xl shadow-lg"
+        >
+          <span>{error}</span>
+          <button
+            type="button"
+            onClick={() => void loadEvents()}
+            className="self-start sm:self-auto rounded-full bg-[#D93829] px-4 py-1.5 text-xs font-semibold text-white hover:bg-[#BE2F22] whitespace-nowrap shrink-0"
+          >
+            Retry
+          </button>
         </div>
       )}
 
@@ -317,7 +325,7 @@ export function EventsView({ user, onRequireAuth, onBookingCreated }: EventsView
             <div key={n} className="aspect-[16/11] animate-pulse rounded-[2rem] bg-neutral-200/80" />
           ))}
         </div>
-      ) : visibleEvents.length === 0 ? (
+      ) : error && visibleEvents.length === 0 ? null : visibleEvents.length === 0 ? (
         <div className="glass-light mt-8 rounded-[2rem] p-12 text-center">
           <p className="text-sm text-neutral-600">No events match your current search or category.</p>
           <button

@@ -4,6 +4,7 @@ import type { AppTab, AuthUser, UserRole } from './types';
 import { setAuthToken } from './utils/api';
 import { TopBar } from './components/TopBar';
 import { AuthModal } from './components/AuthModal';
+import { ErrorBoundary } from './components/ErrorBoundary';
 import { InterpreterView } from './components/InterpreterView';
 import { EventsView } from './components/EventsView';
 import { TicketsView } from './components/TicketsView';
@@ -30,19 +31,24 @@ export default function App() {
   };
 
   return (
-    <MotionConfig reducedMotion="user">
-      <div
-        className={`min-h-screen flex flex-col bg-[#F4F3F2] text-[#111111] relative overflow-x-clip transition-colors duration-500 mobile-aurora-${activeTab}`}
-      >
-        <TopBar
-          activeTab={activeTab}
-          onSelectTab={setActiveTab}
-          user={user}
-          onOpenAuth={() => openAuth()}
-          onSignOut={handleSignOut}
-        />
+    <ErrorBoundary>
+      <MotionConfig reducedMotion="user">
+        <div className="min-h-screen flex flex-col bg-[#F4F3F2] max-md:bg-transparent text-[#111111] relative overflow-x-clip">
+          {/* Dedicated fixed mobile aurora layer (avoids iOS Safari background-attachment: fixed flicker) */}
+          <div
+            aria-hidden="true"
+            className={`hidden max-md:block pointer-events-none fixed inset-0 z-0 transition-all duration-500 mobile-aurora-${activeTab}`}
+          />
 
-        <main className="flex-1 pb-24 md:pb-0">
+          <TopBar
+            activeTab={activeTab}
+            onSelectTab={setActiveTab}
+            user={user}
+            onOpenAuth={() => openAuth()}
+            onSignOut={handleSignOut}
+          />
+
+          <main className="relative z-10 flex-1 pb-24 md:pb-0">
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}
@@ -80,7 +86,7 @@ export default function App() {
           </AnimatePresence>
         </main>
 
-        <footer className="hidden md:block border-t border-neutral-200/70 bg-white/75 backdrop-blur-lg">
+        <footer className="relative z-10 hidden md:block border-t border-neutral-200/70 bg-white/75 backdrop-blur-lg">
           <div className="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-5 text-xs text-neutral-500 sm:flex-row sm:items-center sm:justify-between sm:px-6">
             <span className="flex items-center gap-2">
               <span className="font-script text-xl font-bold text-[#111111] leading-none">
@@ -108,6 +114,7 @@ export default function App() {
           contextMessage={authContextMessage}
         />
       </div>
-    </MotionConfig>
+      </MotionConfig>
+    </ErrorBoundary>
   );
 }

@@ -54,13 +54,13 @@ export function LabView() {
   const loadOverview = async () => {
     try {
       const res = await apiFetch<{
-        stateMachineEdges: StateEdge[];
-        refundPolicyTiers: RefundTier[];
-        domainEvents: DomainEventDTO[];
+        stateMachineEdges?: StateEdge[];
+        refundPolicyTiers?: RefundTier[];
+        domainEvents?: DomainEventDTO[];
       }>('/api/lab/overview');
-      setEdges(res.stateMachineEdges);
-      setRefundTiers(res.refundPolicyTiers);
-      setEvents(res.domainEvents);
+      setEdges(Array.isArray(res.stateMachineEdges) ? res.stateMachineEdges : []);
+      setRefundTiers(Array.isArray(res.refundPolicyTiers) ? res.refundPolicyTiers : []);
+      setEvents(Array.isArray(res.domainEvents) ? res.domainEvents : []);
     } catch {
       // silent fallback
     }

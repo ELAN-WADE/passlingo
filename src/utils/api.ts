@@ -54,14 +54,45 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
   if (authToken) {
     headers.set('Authorization', `Bearer ${authToken}`);
   }
-  const response = await fetch(buildApiUrl(path), { ...options, headers });
-  const data = (await response.json().catch(() => ({}))) as Record<string, unknown>;
+  let response: Response;
+  try {
+    response = await fetch(buildApiUrl(path), { ...options, headers });
+  } catch {
+    throw new ApiError(
+      'Unable to reach the Passlingo API server. Make sure your backend is running and VITE_API_BASE_URL is configured.',
+      0,
+      'API_UNAVAILABLE',
+    );
+  }
+
+  const contentType = response.headers.get('content-type') ?? '';
+  const isJson = contentType.toLowerCase().includes('application/json');
+
+  if (!isJson) {
+    if (!response.ok) {
+      throw new ApiError(
+        'Backend API endpoint not found. Deploy the Node server and set VITE_API_BASE_URL in your hosting settings.',
+        response.status,
+        'API_UNAVAILABLE',
+      );
+    }
+    throw new ApiError(
+      'Received an invalid non-JSON response from the API. Check VITE_API_BASE_URL and backend routing.',
+      response.status,
+      'API_UNAVAILABLE',
+    );
+  }
+
+  const data = (await response.json().catch(() => null)) as Record<string, unknown> | null;
   if (!response.ok) {
     throw new ApiError(
-      typeof data.error === 'string' ? data.error : `Request failed (${response.status})`,
+      typeof data?.error === 'string' ? data.error : `Request failed (${response.status})`,
       response.status,
-      typeof data.code === 'string' ? data.code : undefined,
+      typeof data?.code === 'string' ? data.code : undefined,
     );
+  }
+  if (!data || typeof data !== 'object') {
+    throw new ApiError('Received an empty response from the API.', response.status, 'API_UNAVAILABLE');
   }
   return data as T;
 }

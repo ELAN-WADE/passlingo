@@ -141,7 +141,7 @@
       radial-gradient(ellipse 90% 42% at 50% 56%, rgba(249, 115, 22, 0.28) 0%, transparent 68%),
       radial-gradient(ellipse 100% 52% at 80% 94%, rgba(236, 72, 153, 0.42) 0%, transparent 66%),
       linear-gradient(175deg, #160c28 0%, #0f112a 52%, #1d0924 100%);
-    background-attachment: fixed;
+    background-size: cover;
   }
 
   .mobile-aurora-interpreter {
@@ -152,7 +152,7 @@
       radial-gradient(ellipse 85% 45% at 25% 74%, rgba(124, 58, 237, 0.42) 0%, transparent 66%),
       radial-gradient(ellipse 90% 44% at 82% 96%, rgba(217, 56, 41, 0.36) 0%, transparent 65%),
       linear-gradient(175deg, #0b1030 0%, #140f36 55%, #0e0a24 100%);
-    background-attachment: fixed;
+    background-size: cover;
   }
 
   .mobile-aurora-tickets {
@@ -163,7 +163,7 @@
       radial-gradient(ellipse 88% 46% at 95% 44%, rgba(0, 184, 255, 0.36) 0%, transparent 62%),
       radial-gradient(ellipse 100% 50% at 50% 96%, rgba(217, 56, 41, 0.34) 0%, transparent 66%),
       linear-gradient(180deg, #1f0a5c 0%, #170842 52%, #0d0429 100%);
-    background-attachment: fixed;
+    background-size: cover;
   }
 
   .mobile-aurora-console {
@@ -174,7 +174,7 @@
       radial-gradient(ellipse 92% 52% at 75% 78%, rgba(79, 70, 229, 0.44) 0%, transparent 65%),
       radial-gradient(ellipse 90% 44% at 15% 96%, rgba(236, 72, 153, 0.34) 0%, transparent 66%),
       linear-gradient(175deg, #1a0d1e 0%, #120d26 55%, #0c0918 100%);
-    background-attachment: fixed;
+    background-size: cover;
   }
 
   .mobile-aurora-lab {
@@ -185,7 +185,7 @@
       radial-gradient(ellipse 88% 48% at 50% 68%, rgba(217, 70, 239, 0.36) 0%, transparent 66%),
       radial-gradient(ellipse 90% 44% at 80% 96%, rgba(217, 56, 41, 0.28) 0%, transparent 65%),
       linear-gradient(175deg, #09102c 0%, #100c34 55%, #07091e 100%);
-    background-attachment: fixed;
+    background-size: cover;
   }
 
   .glass-light {
